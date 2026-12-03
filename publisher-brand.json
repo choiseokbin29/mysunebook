@@ -1,0 +1,10 @@
+{
+  "publisher_name": "찰",
+  "representative_name": "찰마이선",
+  "role": "웹 출판사 대표",
+  "identity": "출판사 운영자로서의 정체성은 소설의 등장인물 설정과 별도로 유지",
+  "visual_reference": "갈색 머리·호박색 테 선글라스·파란 셔츠·환하게 웃는 표정",
+  "icon": "assets/charl-icon-512.png",
+  "home_url": "https://mysunebook.vercel.app/",
+  "fiction_role": "작품에서 등장할 때만 해당 작품의 인물 설정을 적용"
+}
