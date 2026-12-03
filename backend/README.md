@@ -113,6 +113,7 @@ API 접근 토큰을 설정했다면 서버 간 호출에 `Authorization: Bearer
 |502|GEMINI_CREDENTIAL_ERROR / GEMINI_MODEL_UNAVAILABLE|서버 키·계정·모델 설정|
 |502|INVALID_GENERATION / GENERATION_TRUNCATED|생성 구조·분량·일치 검증 실패 또는 잘린 응답|
 |503|GEMINI_NOT_CONFIGURED|서버 키 미설정|
+|503|GEMINI_OVERLOADED|Google 모델 일시 과부하|
 |504|GENERATION_TIMEOUT|제한 시간 또는 연결 취소|
 
 공급자 오류 원문·키·프롬프트·원고를 오류 응답에 노출하지 않습니다. 화면에서는 `request_id`와 친절한 메시지를 표시하면 됩니다.
