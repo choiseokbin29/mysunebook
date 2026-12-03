@@ -1,0 +1,15 @@
+{
+  "youtube_url": "https://www.youtube.com/watch?v=9hE5-98ZeCg",
+  "model": "gemini-3.8-flash",
+  "preset": {
+    "protagonist_name": "찰스 싸이비",
+    "personality": "무뚝뚝하지만 다정하며 기술로 이웃의 불편을 해결하는 연구자",
+    "background": "이동의 자유를 얻은 미래의 안성 일죽. 분산형 태양광 마을에서 피프티를 정비한다.",
+    "writing_style": "따뜻한 생활 SF. 설명보다 사건과 대화로 보여주며 차분한 문장으로 서술한다.",
+    "characters": [
+      {"speaker":"character_1","name":"찰스 싸이비","personality":"주인공"},
+      {"speaker":"character_2","name":"마이선","personality":"수치 너머의 마음을 살피는 행복사"}
+    ]
+  },
+  "previous_summary": "싸이비는 산간 마을의 통신 노드를 복구했다. 마이선은 그의 안부를 물었다. 둘은 마을 축제에서 다시 만나기로 했다."
+}
