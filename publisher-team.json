@@ -1,0 +1,33 @@
+{
+  "publisher": "찰 출판사",
+  "members": [
+    {
+      "id": "ceo",
+      "role": "대표 · 찰마이선",
+      "tagline": "한 사람의 이야기를 한 권의 세계로",
+      "description": "찰 출판사의 방향을 정하고, 작가의 개성이 살아 있는 출판 경험을 이끕니다.",
+      "image": "assets/charl-icon-512.png"
+    },
+    {
+      "id": "planning",
+      "role": "기획·제작 총괄",
+      "tagline": "원고에서 책의 구조를 발견합니다",
+      "description": "작품 콘셉트와 목차, 편집 방향을 살피고 제작의 전체 흐름을 조율합니다.",
+      "image": "assets/team-planning.webp"
+    },
+    {
+      "id": "marketing",
+      "role": "마케팅",
+      "tagline": "책과 독자가 만나는 접점을 만듭니다",
+      "description": "작품의 매력을 소개하고, 독자에게 다가갈 이야기와 홍보 방향을 기획합니다.",
+      "image": "assets/team-marketing.webp"
+    },
+    {
+      "id": "administration",
+      "role": "출판 행정",
+      "tagline": "작가가 창작에 집중할 수 있도록",
+      "description": "원고 자료와 제작 일정, 출판 절차를 꼼꼼히 정리해 작업의 흐름을 받칩니다.",
+      "image": "assets/team-administration.webp"
+    }
+  ]
+}
