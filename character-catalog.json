@@ -1,0 +1,879 @@
+{
+  "version": 1,
+  "columns": 5,
+  "rows": 2,
+  "bases": [
+    {
+      "id": "author-woman",
+      "name": "여성 작가",
+      "sheet": "assets/characters/author-woman.png",
+      "width": 1983,
+      "height": 793
+    },
+    {
+      "id": "author-man",
+      "name": "남성 작가",
+      "sheet": "assets/characters/author-man.png",
+      "width": 1983,
+      "height": 793
+    },
+    {
+      "id": "grandma",
+      "name": "할머니 이야기꾼",
+      "sheet": "assets/characters/grandma.png",
+      "width": 1983,
+      "height": 793
+    },
+    {
+      "id": "grandpa",
+      "name": "할아버지 이야기꾼",
+      "sheet": "assets/characters/grandpa.png",
+      "width": 1983,
+      "height": 793
+    },
+    {
+      "id": "girl",
+      "name": "소녀 탐험가",
+      "sheet": "assets/characters/girl.png",
+      "width": 1983,
+      "height": 793
+    },
+    {
+      "id": "boy",
+      "name": "소년 발명가",
+      "sheet": "assets/characters/boy.png",
+      "width": 1983,
+      "height": 793
+    },
+    {
+      "id": "cat",
+      "name": "고양이 편집자",
+      "sheet": "assets/characters/cat.png",
+      "width": 1983,
+      "height": 793
+    },
+    {
+      "id": "dog",
+      "name": "강아지 안내자",
+      "sheet": "assets/characters/dog.png",
+      "width": 1983,
+      "height": 793
+    },
+    {
+      "id": "owl",
+      "name": "부엉이 사서",
+      "sheet": "assets/characters/owl.png",
+      "width": 1983,
+      "height": 793
+    },
+    {
+      "id": "robot",
+      "name": "로봇 친구",
+      "sheet": "assets/characters/robot.png",
+      "width": 1983,
+      "height": 793
+    }
+  ],
+  "characters": [
+    {
+      "id": "author-woman-01",
+      "base": "author-woman",
+      "label": "기본 미소",
+      "index": 0,
+      "col": 0,
+      "row": 0
+    },
+    {
+      "id": "author-woman-02",
+      "base": "author-woman",
+      "label": "반가운 인사",
+      "index": 1,
+      "col": 1,
+      "row": 0
+    },
+    {
+      "id": "author-woman-03",
+      "base": "author-woman",
+      "label": "책 읽기",
+      "index": 2,
+      "col": 2,
+      "row": 0
+    },
+    {
+      "id": "author-woman-04",
+      "base": "author-woman",
+      "label": "글 쓰기",
+      "index": 3,
+      "col": 3,
+      "row": 0
+    },
+    {
+      "id": "author-woman-05",
+      "base": "author-woman",
+      "label": "깊은 생각",
+      "index": 4,
+      "col": 4,
+      "row": 0
+    },
+    {
+      "id": "author-woman-06",
+      "base": "author-woman",
+      "label": "기쁜 순간",
+      "index": 5,
+      "col": 0,
+      "row": 1
+    },
+    {
+      "id": "author-woman-07",
+      "base": "author-woman",
+      "label": "따뜻한 위로",
+      "index": 6,
+      "col": 1,
+      "row": 1
+    },
+    {
+      "id": "author-woman-08",
+      "base": "author-woman",
+      "label": "친절한 설명",
+      "index": 7,
+      "col": 2,
+      "row": 1
+    },
+    {
+      "id": "author-woman-09",
+      "base": "author-woman",
+      "label": "호기심과 놀람",
+      "index": 8,
+      "col": 3,
+      "row": 1
+    },
+    {
+      "id": "author-woman-10",
+      "base": "author-woman",
+      "label": "꽃과 축하",
+      "index": 9,
+      "col": 4,
+      "row": 1
+    },
+    {
+      "id": "author-man-01",
+      "base": "author-man",
+      "label": "기본 미소",
+      "index": 0,
+      "col": 0,
+      "row": 0
+    },
+    {
+      "id": "author-man-02",
+      "base": "author-man",
+      "label": "반가운 인사",
+      "index": 1,
+      "col": 1,
+      "row": 0
+    },
+    {
+      "id": "author-man-03",
+      "base": "author-man",
+      "label": "책 읽기",
+      "index": 2,
+      "col": 2,
+      "row": 0
+    },
+    {
+      "id": "author-man-04",
+      "base": "author-man",
+      "label": "글 쓰기",
+      "index": 3,
+      "col": 3,
+      "row": 0
+    },
+    {
+      "id": "author-man-05",
+      "base": "author-man",
+      "label": "깊은 생각",
+      "index": 4,
+      "col": 4,
+      "row": 0
+    },
+    {
+      "id": "author-man-06",
+      "base": "author-man",
+      "label": "기쁜 순간",
+      "index": 5,
+      "col": 0,
+      "row": 1
+    },
+    {
+      "id": "author-man-07",
+      "base": "author-man",
+      "label": "따뜻한 위로",
+      "index": 6,
+      "col": 1,
+      "row": 1
+    },
+    {
+      "id": "author-man-08",
+      "base": "author-man",
+      "label": "친절한 설명",
+      "index": 7,
+      "col": 2,
+      "row": 1
+    },
+    {
+      "id": "author-man-09",
+      "base": "author-man",
+      "label": "호기심과 놀람",
+      "index": 8,
+      "col": 3,
+      "row": 1
+    },
+    {
+      "id": "author-man-10",
+      "base": "author-man",
+      "label": "꽃과 축하",
+      "index": 9,
+      "col": 4,
+      "row": 1
+    },
+    {
+      "id": "grandma-01",
+      "base": "grandma",
+      "label": "기본 미소",
+      "index": 0,
+      "col": 0,
+      "row": 0
+    },
+    {
+      "id": "grandma-02",
+      "base": "grandma",
+      "label": "반가운 인사",
+      "index": 1,
+      "col": 1,
+      "row": 0
+    },
+    {
+      "id": "grandma-03",
+      "base": "grandma",
+      "label": "책 읽기",
+      "index": 2,
+      "col": 2,
+      "row": 0
+    },
+    {
+      "id": "grandma-04",
+      "base": "grandma",
+      "label": "글 쓰기",
+      "index": 3,
+      "col": 3,
+      "row": 0
+    },
+    {
+      "id": "grandma-05",
+      "base": "grandma",
+      "label": "깊은 생각",
+      "index": 4,
+      "col": 4,
+      "row": 0
+    },
+    {
+      "id": "grandma-06",
+      "base": "grandma",
+      "label": "기쁜 순간",
+      "index": 5,
+      "col": 0,
+      "row": 1
+    },
+    {
+      "id": "grandma-07",
+      "base": "grandma",
+      "label": "따뜻한 위로",
+      "index": 6,
+      "col": 1,
+      "row": 1
+    },
+    {
+      "id": "grandma-08",
+      "base": "grandma",
+      "label": "친절한 설명",
+      "index": 7,
+      "col": 2,
+      "row": 1
+    },
+    {
+      "id": "grandma-09",
+      "base": "grandma",
+      "label": "호기심과 놀람",
+      "index": 8,
+      "col": 3,
+      "row": 1
+    },
+    {
+      "id": "grandma-10",
+      "base": "grandma",
+      "label": "꽃과 축하",
+      "index": 9,
+      "col": 4,
+      "row": 1
+    },
+    {
+      "id": "grandpa-01",
+      "base": "grandpa",
+      "label": "기본 미소",
+      "index": 0,
+      "col": 0,
+      "row": 0
+    },
+    {
+      "id": "grandpa-02",
+      "base": "grandpa",
+      "label": "반가운 인사",
+      "index": 1,
+      "col": 1,
+      "row": 0
+    },
+    {
+      "id": "grandpa-03",
+      "base": "grandpa",
+      "label": "책 읽기",
+      "index": 2,
+      "col": 2,
+      "row": 0
+    },
+    {
+      "id": "grandpa-04",
+      "base": "grandpa",
+      "label": "글 쓰기",
+      "index": 3,
+      "col": 3,
+      "row": 0
+    },
+    {
+      "id": "grandpa-05",
+      "base": "grandpa",
+      "label": "깊은 생각",
+      "index": 4,
+      "col": 4,
+      "row": 0
+    },
+    {
+      "id": "grandpa-06",
+      "base": "grandpa",
+      "label": "기쁜 순간",
+      "index": 5,
+      "col": 0,
+      "row": 1
+    },
+    {
+      "id": "grandpa-07",
+      "base": "grandpa",
+      "label": "따뜻한 위로",
+      "index": 6,
+      "col": 1,
+      "row": 1
+    },
+    {
+      "id": "grandpa-08",
+      "base": "grandpa",
+      "label": "친절한 설명",
+      "index": 7,
+      "col": 2,
+      "row": 1
+    },
+    {
+      "id": "grandpa-09",
+      "base": "grandpa",
+      "label": "호기심과 놀람",
+      "index": 8,
+      "col": 3,
+      "row": 1
+    },
+    {
+      "id": "grandpa-10",
+      "base": "grandpa",
+      "label": "꽃과 축하",
+      "index": 9,
+      "col": 4,
+      "row": 1
+    },
+    {
+      "id": "girl-01",
+      "base": "girl",
+      "label": "기본 미소",
+      "index": 0,
+      "col": 0,
+      "row": 0
+    },
+    {
+      "id": "girl-02",
+      "base": "girl",
+      "label": "반가운 인사",
+      "index": 1,
+      "col": 1,
+      "row": 0
+    },
+    {
+      "id": "girl-03",
+      "base": "girl",
+      "label": "책 읽기",
+      "index": 2,
+      "col": 2,
+      "row": 0
+    },
+    {
+      "id": "girl-04",
+      "base": "girl",
+      "label": "글 쓰기",
+      "index": 3,
+      "col": 3,
+      "row": 0
+    },
+    {
+      "id": "girl-05",
+      "base": "girl",
+      "label": "깊은 생각",
+      "index": 4,
+      "col": 4,
+      "row": 0
+    },
+    {
+      "id": "girl-06",
+      "base": "girl",
+      "label": "기쁜 순간",
+      "index": 5,
+      "col": 0,
+      "row": 1
+    },
+    {
+      "id": "girl-07",
+      "base": "girl",
+      "label": "따뜻한 위로",
+      "index": 6,
+      "col": 1,
+      "row": 1
+    },
+    {
+      "id": "girl-08",
+      "base": "girl",
+      "label": "친절한 설명",
+      "index": 7,
+      "col": 2,
+      "row": 1
+    },
+    {
+      "id": "girl-09",
+      "base": "girl",
+      "label": "호기심과 놀람",
+      "index": 8,
+      "col": 3,
+      "row": 1
+    },
+    {
+      "id": "girl-10",
+      "base": "girl",
+      "label": "꽃과 축하",
+      "index": 9,
+      "col": 4,
+      "row": 1
+    },
+    {
+      "id": "boy-01",
+      "base": "boy",
+      "label": "기본 미소",
+      "index": 0,
+      "col": 0,
+      "row": 0
+    },
+    {
+      "id": "boy-02",
+      "base": "boy",
+      "label": "반가운 인사",
+      "index": 1,
+      "col": 1,
+      "row": 0
+    },
+    {
+      "id": "boy-03",
+      "base": "boy",
+      "label": "책 읽기",
+      "index": 2,
+      "col": 2,
+      "row": 0
+    },
+    {
+      "id": "boy-04",
+      "base": "boy",
+      "label": "글 쓰기",
+      "index": 3,
+      "col": 3,
+      "row": 0
+    },
+    {
+      "id": "boy-05",
+      "base": "boy",
+      "label": "깊은 생각",
+      "index": 4,
+      "col": 4,
+      "row": 0
+    },
+    {
+      "id": "boy-06",
+      "base": "boy",
+      "label": "기쁜 순간",
+      "index": 5,
+      "col": 0,
+      "row": 1
+    },
+    {
+      "id": "boy-07",
+      "base": "boy",
+      "label": "따뜻한 위로",
+      "index": 6,
+      "col": 1,
+      "row": 1
+    },
+    {
+      "id": "boy-08",
+      "base": "boy",
+      "label": "친절한 설명",
+      "index": 7,
+      "col": 2,
+      "row": 1
+    },
+    {
+      "id": "boy-09",
+      "base": "boy",
+      "label": "호기심과 놀람",
+      "index": 8,
+      "col": 3,
+      "row": 1
+    },
+    {
+      "id": "boy-10",
+      "base": "boy",
+      "label": "꽃과 축하",
+      "index": 9,
+      "col": 4,
+      "row": 1
+    },
+    {
+      "id": "cat-01",
+      "base": "cat",
+      "label": "기본 미소",
+      "index": 0,
+      "col": 0,
+      "row": 0
+    },
+    {
+      "id": "cat-02",
+      "base": "cat",
+      "label": "반가운 인사",
+      "index": 1,
+      "col": 1,
+      "row": 0
+    },
+    {
+      "id": "cat-03",
+      "base": "cat",
+      "label": "책 읽기",
+      "index": 2,
+      "col": 2,
+      "row": 0
+    },
+    {
+      "id": "cat-04",
+      "base": "cat",
+      "label": "글 쓰기",
+      "index": 3,
+      "col": 3,
+      "row": 0
+    },
+    {
+      "id": "cat-05",
+      "base": "cat",
+      "label": "깊은 생각",
+      "index": 4,
+      "col": 4,
+      "row": 0
+    },
+    {
+      "id": "cat-06",
+      "base": "cat",
+      "label": "기쁜 순간",
+      "index": 5,
+      "col": 0,
+      "row": 1
+    },
+    {
+      "id": "cat-07",
+      "base": "cat",
+      "label": "따뜻한 위로",
+      "index": 6,
+      "col": 1,
+      "row": 1
+    },
+    {
+      "id": "cat-08",
+      "base": "cat",
+      "label": "친절한 설명",
+      "index": 7,
+      "col": 2,
+      "row": 1
+    },
+    {
+      "id": "cat-09",
+      "base": "cat",
+      "label": "호기심과 놀람",
+      "index": 8,
+      "col": 3,
+      "row": 1
+    },
+    {
+      "id": "cat-10",
+      "base": "cat",
+      "label": "꽃과 축하",
+      "index": 9,
+      "col": 4,
+      "row": 1
+    },
+    {
+      "id": "dog-01",
+      "base": "dog",
+      "label": "기본 미소",
+      "index": 0,
+      "col": 0,
+      "row": 0
+    },
+    {
+      "id": "dog-02",
+      "base": "dog",
+      "label": "반가운 인사",
+      "index": 1,
+      "col": 1,
+      "row": 0
+    },
+    {
+      "id": "dog-03",
+      "base": "dog",
+      "label": "책 읽기",
+      "index": 2,
+      "col": 2,
+      "row": 0
+    },
+    {
+      "id": "dog-04",
+      "base": "dog",
+      "label": "글 쓰기",
+      "index": 3,
+      "col": 3,
+      "row": 0
+    },
+    {
+      "id": "dog-05",
+      "base": "dog",
+      "label": "깊은 생각",
+      "index": 4,
+      "col": 4,
+      "row": 0
+    },
+    {
+      "id": "dog-06",
+      "base": "dog",
+      "label": "기쁜 순간",
+      "index": 5,
+      "col": 0,
+      "row": 1
+    },
+    {
+      "id": "dog-07",
+      "base": "dog",
+      "label": "따뜻한 위로",
+      "index": 6,
+      "col": 1,
+      "row": 1
+    },
+    {
+      "id": "dog-08",
+      "base": "dog",
+      "label": "친절한 설명",
+      "index": 7,
+      "col": 2,
+      "row": 1
+    },
+    {
+      "id": "dog-09",
+      "base": "dog",
+      "label": "호기심과 놀람",
+      "index": 8,
+      "col": 3,
+      "row": 1
+    },
+    {
+      "id": "dog-10",
+      "base": "dog",
+      "label": "꽃과 축하",
+      "index": 9,
+      "col": 4,
+      "row": 1
+    },
+    {
+      "id": "owl-01",
+      "base": "owl",
+      "label": "기본 미소",
+      "index": 0,
+      "col": 0,
+      "row": 0
+    },
+    {
+      "id": "owl-02",
+      "base": "owl",
+      "label": "반가운 인사",
+      "index": 1,
+      "col": 1,
+      "row": 0
+    },
+    {
+      "id": "owl-03",
+      "base": "owl",
+      "label": "책 읽기",
+      "index": 2,
+      "col": 2,
+      "row": 0
+    },
+    {
+      "id": "owl-04",
+      "base": "owl",
+      "label": "글 쓰기",
+      "index": 3,
+      "col": 3,
+      "row": 0
+    },
+    {
+      "id": "owl-05",
+      "base": "owl",
+      "label": "깊은 생각",
+      "index": 4,
+      "col": 4,
+      "row": 0
+    },
+    {
+      "id": "owl-06",
+      "base": "owl",
+      "label": "기쁜 순간",
+      "index": 5,
+      "col": 0,
+      "row": 1
+    },
+    {
+      "id": "owl-07",
+      "base": "owl",
+      "label": "따뜻한 위로",
+      "index": 6,
+      "col": 1,
+      "row": 1
+    },
+    {
+      "id": "owl-08",
+      "base": "owl",
+      "label": "친절한 설명",
+      "index": 7,
+      "col": 2,
+      "row": 1
+    },
+    {
+      "id": "owl-09",
+      "base": "owl",
+      "label": "호기심과 놀람",
+      "index": 8,
+      "col": 3,
+      "row": 1
+    },
+    {
+      "id": "owl-10",
+      "base": "owl",
+      "label": "꽃과 축하",
+      "index": 9,
+      "col": 4,
+      "row": 1
+    },
+    {
+      "id": "robot-01",
+      "base": "robot",
+      "label": "기본 미소",
+      "index": 0,
+      "col": 0,
+      "row": 0
+    },
+    {
+      "id": "robot-02",
+      "base": "robot",
+      "label": "반가운 인사",
+      "index": 1,
+      "col": 1,
+      "row": 0
+    },
+    {
+      "id": "robot-03",
+      "base": "robot",
+      "label": "책 읽기",
+      "index": 2,
+      "col": 2,
+      "row": 0
+    },
+    {
+      "id": "robot-04",
+      "base": "robot",
+      "label": "글 쓰기",
+      "index": 3,
+      "col": 3,
+      "row": 0
+    },
+    {
+      "id": "robot-05",
+      "base": "robot",
+      "label": "깊은 생각",
+      "index": 4,
+      "col": 4,
+      "row": 0
+    },
+    {
+      "id": "robot-06",
+      "base": "robot",
+      "label": "기쁜 순간",
+      "index": 5,
+      "col": 0,
+      "row": 1
+    },
+    {
+      "id": "robot-07",
+      "base": "robot",
+      "label": "따뜻한 위로",
+      "index": 6,
+      "col": 1,
+      "row": 1
+    },
+    {
+      "id": "robot-08",
+      "base": "robot",
+      "label": "친절한 설명",
+      "index": 7,
+      "col": 2,
+      "row": 1
+    },
+    {
+      "id": "robot-09",
+      "base": "robot",
+      "label": "호기심과 놀람",
+      "index": 8,
+      "col": 3,
+      "row": 1
+    },
+    {
+      "id": "robot-10",
+      "base": "robot",
+      "label": "꽃과 축하",
+      "index": 9,
+      "col": 4,
+      "row": 1
+    }
+  ]
+}
