@@ -17,6 +17,7 @@
   let session;
   let projects = [];
   let active = false;
+  let refreshing;
   const status = message => { $('status').textContent = message; };
 
   async function request(path, { method = 'GET', data, file, contentType, auth = true, raw = false } = {}) {
@@ -42,19 +43,23 @@
     else sessionStorage.removeItem(sessionKey);
     $('login').hidden = Boolean(value);
     $('account').hidden = !value;
-    if (!value) $('assets').replaceChildren();
+    if (!value) {
+      $('assets').replaceChildren();
+      window.CharlAssembly.show(null, []);
+    }
   }
 
   async function refresh() {
     if (session?.expires_at > Date.now() / 1000 + 60) return;
-    try {
-      setSession(await request('/auth/v1/token?grant_type=refresh_token', {
-        method: 'POST', auth: false, data: { refresh_token: session.refresh_token }
-      }));
-    } catch {
-      setSession(null);
-      throw new Error('로그인 시간이 만료됐습니다. 다시 로그인해 주세요.');
+    if (!refreshing) {
+      refreshing = request('/auth/v1/token?grant_type=refresh_token', {
+        method: 'POST', auth: false, data: { refresh_token: session?.refresh_token }
+      }).then(setSession).catch(() => {
+        setSession(null);
+        throw new Error('로그인 시간이 만료됐습니다. 다시 로그인해 주세요.');
+      }).finally(() => { refreshing = null; });
     }
+    await refreshing;
   }
 
   async function run(task, authenticated = true) {
@@ -69,6 +74,7 @@
     } finally {
       active = false;
       document.querySelectorAll('#cloud-library button, #cloud-library select, #cloud-library input').forEach(el => { el.disabled = false; });
+      window.CharlAssembly.sync();
     }
   }
 
@@ -110,12 +116,12 @@
     return bucket + '/' + prefix(project) + '/' + kind + '/' + encodeURIComponent(name);
   }
 
-  async function download(project, file) {
+  async function download(project, file, assembly = false) {
     const blob = await request('/storage/v1/object/authenticated/' + objectPath(project, file.kind, file.name), { raw: true });
     const url = URL.createObjectURL(blob);
     const link = document.createElement('a');
     link.href = url;
-    link.download = originalName(file.name);
+    link.download = assembly ? file.name : originalName(file.name);
     link.click();
     setTimeout(() => URL.revokeObjectURL(url), 10000);
   }
@@ -125,19 +131,37 @@
     $('assets').replaceChildren();
     $('upload').hidden = !project;
     $('open-plan').hidden = true;
-    if (!project) return;
+    if (!project) { window.CharlAssembly.show(null, []); return; }
     const [details, ...groups] = await Promise.all([
       request('/rest/v1/charl_video_projects?id=eq.' + project.id + '&select=plan_json'),
       ...Object.keys(formats).map(kind => listKind(project, kind))
     ]);
     $('open-plan').hidden = !details[0]?.plan_json;
-    for (const file of groups.flat()) {
+    const files = groups.flat();
+    window.CharlAssembly.show(project, files.map(file => ({
+      id: file.name, kind: file.kind, name: originalName(file.name)
+    })), async (kind, id) => {
+      if (!files.some(file => file.kind === kind && file.name === id)) {
+        throw new Error('현재 프로젝트에서 자료를 찾을 수 없습니다.');
+      }
+      await refresh();
+      return request('/storage/v1/object/authenticated/' + objectPath(project, kind, id), { raw: true });
+    });
+    for (const file of files) {
       const item = document.createElement('li');
       const button = document.createElement('button');
       button.type = 'button';
       button.textContent = originalName(file.name) + ' 다운로드';
       button.onclick = () => run(() => download(project, file));
       item.append(button);
+      if (file.kind === 'image' || file.kind === 'voice') {
+        const assemblyDownload = document.createElement('button');
+        assemblyDownload.type = 'button';
+        assemblyDownload.textContent = '조립용 저장';
+        assemblyDownload.setAttribute('aria-label', originalName(file.name) + ' 조립용 저장');
+        assemblyDownload.onclick = () => run(() => download(project, file, true));
+        item.append(assemblyDownload);
+      }
       $('assets').append(item);
     }
   }
@@ -200,7 +224,7 @@
     await create(plan.bookTitle, plan.chapterTitle, plan);
   });
 
-  $('project').onchange = () => run(showProject);
+  $('project').onchange = () => { window.CharlAssembly.show(null, []); return run(showProject); };
   $('open-plan').onclick = () => run(async () => {
     const [row] = await request('/rest/v1/charl_video_projects?id=eq.' + selected().id + '&select=plan_json');
     if (row?.plan_json) window.CharlStudioPlans.open(row.plan_json);
