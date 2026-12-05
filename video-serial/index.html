@@ -48,6 +48,26 @@ accept=".jpg,.jpeg,.png,.webp,.mp3,.wav,.srt,.ass,.mp4,.txt,.json"></label>
 <button id="library-voice-save" type="button" hidden>MP3 내려받기</button>
 <button id="library-voice-attach" type="button" hidden>선택한 프로젝트에 낭독 음성 저장</button>
 </details>
+<details id="library-youtube" hidden>
+<summary>유튜브 게시</summary>
+<p>완성 영상과 설정을 확인하고 최종 승인한 항목을 공식 채널에 올립니다.</p>
+<button id="library-youtube-check" type="button">공식 채널 연결 확인</button>
+<p id="library-youtube-channel"></p>
+<form id="library-youtube-form" hidden>
+<label>완성 영상<select name="video" required></select></label>
+<label>제목<input name="title" maxlength="100" required></label>
+<label>설명<textarea name="description" maxlength="5000"></textarea></label>
+<label>썸네일<select name="thumbnail"></select></label>
+<label>공개 범위<select name="privacy"><option value="private">비공개</option><option value="unlisted">일부 공개</option><option value="public">공개</option></select></label>
+<label>아동용 콘텐츠<select name="kids" required><option value="">선택하세요</option><option value="yes">아동용</option><option value="no">아동용 아님</option></select></label>
+<label>변경·합성 콘텐츠 표시<select name="synthetic" required><option value="">선택하세요</option><option value="yes">표시함</option><option value="no">표시하지 않음</option></select></label>
+<label><input name="approved" type="checkbox" required> 선택한 채널과 영상, 제목, 썸네일, 공개 범위를 확인했고 업로드를 승인합니다.</label>
+<button>승인한 영상 업로드</button>
+</form>
+<button id="library-youtube-history" type="button" hidden>게시 기록 새로고침</button>
+<ul id="library-youtube-results"></ul>
+<p id="library-youtube-status" role="status"></p>
+</details>
 <div id="assembly" hidden>
 <h3>편별 대본과 장면</h3>
 <label>영상 편 제목<input id="assembly-title" maxlength="200"></label>
@@ -62,4 +82,4 @@ accept=".jpg,.jpeg,.png,.webp,.mp3,.wav,.srt,.ass,.mp4,.txt,.json"></label>
 </div>
 <p id="library-status" role="status" aria-live="polite"></p>
 </section>
-<section><h2>원작 가져오기</h2><label>공개 서재의 책<select id="books"><option>불러오는 중…</option></select></label><button id="book-load">선택한 책 불러오기</button><button id="local-load">이 기기의 편집 원고 가져오기</button><label>또는 프로젝트 JSON 파일<input id="file" type="file" accept=".json,application/json"></label><label>원작 회차<select id="chapters"><option value="">책을 먼저 불러오세요</option></select></label><button id="plan">약 4분 기준 분할안 만들기</button><p class="notice">이 단계는 원문 구간을 나누는 기획 도구입니다. AI 각색·그림·음성·MP4 생성은 아직 연결되지 않았습니다. 원문을 다시 쓰지 않으며, 실행 요금은 발생하지 않습니다.</p></section><p id="status" role="status" aria-live="polite"></p><div id="workspace"></div><section><h2>보관한 분할안</h2><p>이 브라우저에만 보관됩니다. 다른 기기로 옮기려면 분할안 JSON을 내려받아 불러오세요. 원문이 포함되므로 파일 공개에 주의하세요.</p><select id="saved"><option value="">저장한 분할안 없음</option></select><button id="restore">불러오기</button><button id="remove">선택한 분할안 삭제</button><label>분할안 JSON 불러오기<input id="plan-file" type="file" accept=".json,application/json"></label></section></main><dialog id="source-dialog"><h2 id="source-title"></h2><pre id="source-text"></pre><button id="close">닫기</button></dialog><script src="../core.js"></script><script src="serial-core.js"></script><script src="studio.js"></script><script src="assembly.js"></script><script src="library.js"></script></body></html>
+<section><h2>원작 가져오기</h2><label>공개 서재의 책<select id="books"><option>불러오는 중…</option></select></label><button id="book-load">선택한 책 불러오기</button><button id="local-load">이 기기의 편집 원고 가져오기</button><label>또는 프로젝트 JSON 파일<input id="file" type="file" accept=".json,application/json"></label><label>원작 회차<select id="chapters"><option value="">책을 먼저 불러오세요</option></select></label><button id="plan">약 4분 기준 분할안 만들기</button><p class="notice">이 단계는 원문 구간을 나누는 기획 도구입니다. AI 각색·그림·음성·MP4 생성은 아직 연결되지 않았습니다. 원문을 다시 쓰지 않으며, 실행 요금은 발생하지 않습니다.</p></section><p id="status" role="status" aria-live="polite"></p><div id="workspace"></div><section><h2>보관한 분할안</h2><p>이 브라우저에만 보관됩니다. 다른 기기로 옮기려면 분할안 JSON을 내려받아 불러오세요. 원문이 포함되므로 파일 공개에 주의하세요.</p><select id="saved"><option value="">저장한 분할안 없음</option></select><button id="restore">불러오기</button><button id="remove">선택한 분할안 삭제</button><label>분할안 JSON 불러오기<input id="plan-file" type="file" accept=".json,application/json"></label></section></main><dialog id="source-dialog"><h2 id="source-title"></h2><pre id="source-text"></pre><button id="close">닫기</button></dialog><script src="../core.js"></script><script src="serial-core.js"></script><script src="studio.js"></script><script src="assembly.js"></script><script src="youtube.js"></script><script src="library.js"></script></body></html>

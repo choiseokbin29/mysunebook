@@ -50,6 +50,7 @@
       window.CharlAssembly.show(null, []);
       clearVoice();
       voiceState(null);
+      window.CharlYouTube.show(null, []);
     }
   }
 
@@ -136,6 +137,7 @@
     $('upload').hidden = !project;
     $('open-plan').hidden = true;
     $('voice-attach').hidden = !project || !voiceFile;
+    window.CharlYouTube.show(project, []);
     if (!project) { window.CharlAssembly.show(null, []); return; }
     const [details, ...groups] = await Promise.all([
       request('/rest/v1/charl_video_projects?id=eq.' + project.id + '&select=plan_json'),
@@ -143,6 +145,7 @@
     ]);
     $('open-plan').hidden = !details[0]?.plan_json;
     const files = groups.flat();
+    window.CharlYouTube.show(project, files.map(file => ({ ...file, displayName: originalName(file.name) })));
     window.CharlAssembly.show(project, files.map(file => ({
       id: file.name, kind: file.kind, name: originalName(file.name)
     })), async (kind, id) => {
@@ -365,6 +368,17 @@
     const added = await upload(project, 'voice', voiceFile);
     await showProject();
     status(added ? '낭독 음성을 저장했습니다. 장면의 낭독·대사 음성에서 선택할 수 있습니다.' : '이미 저장된 낭독 음성입니다.');
+  });
+
+  window.CharlYouTube.connect(task => run(task), async body => {
+    const response = await fetch('/api/youtube', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + session.access_token },
+      body: JSON.stringify(body)
+    });
+    const data = await response.json().catch(() => null);
+    if (!response.ok || !data) throw new Error(data?.error || '유튜브 응답을 확인할 수 없습니다.');
+    return data;
   });
 
   try { session = JSON.parse(sessionStorage.getItem(sessionKey) || 'null'); }
