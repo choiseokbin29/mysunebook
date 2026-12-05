@@ -28,6 +28,26 @@ accept=".jpg,.jpeg,.png,.webp,.mp3,.wav,.srt,.ass,.mp4,.txt,.json"></label>
 <button>비공개로 올리기</button>
 </form>
 <ul id="library-assets"></ul>
+<details id="library-voice">
+<summary>내 목소리</summary>
+<p>본인 녹음과 입력한 문장은 Voicebox 실행 PC에 전송됩니다. 생성한 MP3는 확인 후 선택한 프로젝트에 저장할 수 있습니다.</p>
+<button id="library-voice-check" type="button">음성 서버 상태 확인</button>
+<form id="library-voice-register" hidden>
+<label>본인 녹음 (WAV, MP3, M4A · 최대 2MB)<input name="recording" type="file" accept=".wav,.mp3,.m4a" required></label>
+<label>녹음에서 실제로 읽은 문장<textarea name="transcript" maxlength="1000" required></textarea></label>
+<label><input name="consent" type="checkbox" required> 내 목소리이며, Voicebox PC에 녹음을 저장하는 데 동의합니다.</label>
+<button>내 목소리 등록</button>
+</form>
+<form id="library-voice-speak" hidden>
+<label>낭독할 문장 또는 회차 원고<textarea name="text" maxlength="2000" required></textarea></label>
+<button id="library-voice-plan" type="button">선택한 분할안 원문 가져오기</button>
+<button name="mode" value="preview">한국어 미리듣기</button>
+<button name="mode" value="narrate">회차 낭독 MP3 만들기</button>
+</form>
+<audio id="library-voice-audio" controls hidden></audio>
+<button id="library-voice-save" type="button" hidden>MP3 내려받기</button>
+<button id="library-voice-attach" type="button" hidden>선택한 프로젝트에 낭독 음성 저장</button>
+</details>
 <div id="assembly" hidden>
 <h3>편별 대본과 장면</h3>
 <label>영상 편 제목<input id="assembly-title" maxlength="200"></label>

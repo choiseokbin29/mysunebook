@@ -18,6 +18,8 @@
   let projects = [];
   let active = false;
   let refreshing;
+  let voiceFile;
+  let voiceUrl;
   const status = message => { $('status').textContent = message; };
 
   async function request(path, { method = 'GET', data, file, contentType, auth = true, raw = false } = {}) {
@@ -46,6 +48,8 @@
     if (!value) {
       $('assets').replaceChildren();
       window.CharlAssembly.show(null, []);
+      clearVoice();
+      voiceState(null);
     }
   }
 
@@ -131,6 +135,7 @@
     $('assets').replaceChildren();
     $('upload').hidden = !project;
     $('open-plan').hidden = true;
+    $('voice-attach').hidden = !project || !voiceFile;
     if (!project) { window.CharlAssembly.show(null, []); return; }
     const [details, ...groups] = await Promise.all([
       request('/rest/v1/charl_video_projects?id=eq.' + project.id + '&select=plan_json'),
@@ -249,6 +254,118 @@
       await showProject();
     });
   };
+
+  function clearVoice() {
+    $('voice-audio').pause();
+    $('voice-audio').removeAttribute('src');
+    $('voice-audio').hidden = true;
+    $('voice-save').hidden = true;
+    $('voice-attach').hidden = true;
+    if (voiceUrl) URL.revokeObjectURL(voiceUrl);
+    voiceUrl = null;
+    voiceFile = null;
+  }
+
+  function voiceState(ready) {
+    $('voice-register').hidden = ready !== false;
+    $('voice-speak').hidden = ready !== true;
+  }
+
+  async function voiceRequest(body) {
+    const response = await fetch('/api/my-voice', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + session.access_token },
+      body: JSON.stringify(body)
+    });
+    if (response.ok && response.headers.get('content-type')?.startsWith('audio/mpeg')) return response.blob();
+    const result = await response.json().catch(() => null);
+    if (!response.ok || !result) throw new Error(result?.error || '음성 서버 응답을 확인해 주세요.');
+    return result;
+  }
+
+  $('voice-check').onclick = () => run(async () => {
+    clearVoice();
+    voiceState(null);
+    const { ready } = await voiceRequest({ action: 'status' });
+    voiceState(ready);
+    status(ready ? '내 목소리로 낭독할 수 있습니다.' : '내 목소리 녹음을 등록해 주세요.');
+  });
+
+  $('voice-register').onsubmit = event => {
+    event.preventDefault();
+    const form = new FormData(event.currentTarget);
+    return run(async () => {
+      const file = form.get('recording');
+      const extension = file.name.split('.').pop().toLowerCase();
+      if (!file.size || file.size > 2_000_000 || !['mp3', 'wav', 'm4a'].includes(extension)) {
+        throw new Error('2MB 이하 WAV, MP3, M4A 녹음 파일을 선택해 주세요.');
+      }
+      let bytes = '';
+      const sample = new Uint8Array(await file.arrayBuffer());
+      for (let start = 0; start < sample.length; start += 8192) {
+        bytes += String.fromCharCode(...sample.subarray(start, start + 8192));
+      }
+      const { ready } = await voiceRequest({
+        action: 'register', extension, recording: btoa(bytes),
+        transcript: form.get('transcript').trim(), consent: form.get('consent') === 'on'
+      });
+      $('voice-register').reset();
+      voiceState(ready);
+      status('내 목소리를 등록했습니다.');
+    });
+  };
+
+  $('voice-plan').onclick = () => run(async () => {
+    const project = selected();
+    const [row] = project ? await request('/rest/v1/charl_video_projects?id=eq.' + project.id + '&select=plan_json') : [];
+    const plan = row?.plan_json || window.CharlStudioPlans.selected();
+    if (!plan?.source) throw new Error('가져올 분할안을 먼저 선택해 주세요.');
+    if (plan.source.length > 2000) throw new Error('원문이 2,000자를 넘습니다. 낭독할 구간을 나누어 입력해 주세요.');
+    $('voice-speak').elements.text.value = plan.source;
+    clearVoice();
+    status('분할안 원문을 가져왔습니다.');
+  });
+
+  $('voice-speak').addEventListener('input', clearVoice);
+  $('voice-speak').onsubmit = event => {
+    event.preventDefault();
+    const text = event.currentTarget.elements.text.value.trim();
+    const action = event.submitter?.value === 'narrate' ? 'narrate' : 'preview';
+    return run(async () => {
+      clearVoice();
+      if (!text || text.length > (action === 'preview' ? 250 : 2000)) {
+        throw new Error('미리듣기는 250자, 낭독은 2,000자 이내로 입력해 주세요.');
+      }
+      status('한국어 음성을 만드는 중입니다…');
+      const audio = await voiceRequest({ action, text });
+      if (!(audio instanceof Blob) || !audio.size) throw new Error('생성한 음성 파일을 확인할 수 없습니다.');
+      voiceUrl = URL.createObjectURL(audio);
+      $('voice-audio').src = voiceUrl;
+      $('voice-audio').hidden = false;
+      if (action === 'narrate') {
+        voiceFile = new File([audio], '내 목소리-' + Date.now() + '.mp3', { type: 'audio/mpeg' });
+        $('voice-save').hidden = false;
+        $('voice-attach').hidden = !selected();
+      }
+      status('한국어 음성을 만들었습니다. 재생 버튼으로 확인하세요.');
+    });
+  };
+
+  $('voice-save').onclick = () => {
+    if (!voiceFile) return;
+    const link = document.createElement('a');
+    link.href = voiceUrl;
+    link.download = voiceFile.name;
+    link.click();
+  };
+
+  $('voice-attach').onclick = () => run(async () => {
+    const project = selected();
+    if (!voiceFile || !project) throw new Error('제작 프로젝트와 낭독 음성을 먼저 선택해 주세요.');
+    const added = await upload(project, 'voice', voiceFile);
+    await showProject();
+    status(added ? '낭독 음성을 저장했습니다. 장면의 낭독·대사 음성에서 선택할 수 있습니다.' : '이미 저장된 낭독 음성입니다.');
+  });
 
   try { session = JSON.parse(sessionStorage.getItem(sessionKey) || 'null'); }
   catch { sessionStorage.removeItem(sessionKey); }
