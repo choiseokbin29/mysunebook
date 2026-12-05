@@ -1,1 +1,34 @@
-<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>찰 영상 연재 제작실</title><link rel="stylesheet" href="../style.css"><style>main{max-width:980px;margin:30px auto;padding:20px}section{background:white;border:1px solid #d1ddd6;border-radius:16px;padding:24px;margin:20px 0}h1{font-size:2.2rem}label{display:block;margin:15px 0}select,input,textarea{max-width:100%;padding:12px;font:inherit}select{width:100%}button{margin:6px 6px 6px 0}pre{white-space:pre-wrap;font:inherit;line-height:1.8;max-height:400px;overflow:auto}.badge{display:inline-block;background:#dcece4;padding:6px 12px;border-radius:30px}.row{display:flex;gap:12px;flex-wrap:wrap}.notice{color:#43594e;line-height:1.7}.part-title{width:100%}#status{white-space:pre-wrap}input[type=range]{width:100%}a{margin-right:14px}dialog{max-width:760px;width:92%;max-height:85dvh;overflow:auto;padding:24px}</style></head><body><header class="topbar"><a href="../#bookshelf">찰 출판사 · 책 서재</a><a href="../#studio">출판 제작실</a></header><main><span class="eyebrow">CHARL VIDEO SERIAL</span><h1>찰 영상 연재 제작실</h1><p>원작 한 회를 여러 영상으로. 이야기를 빠뜨리지 않고 이어갑니다.</p><section><h2>원작 가져오기</h2><label>공개 서재의 책<select id="books"><option>불러오는 중…</option></select></label><button id="book-load">선택한 책 불러오기</button><button id="local-load">이 기기의 편집 원고 가져오기</button><label>또는 프로젝트 JSON 파일<input id="file" type="file" accept=".json,application/json"></label><label>원작 회차<select id="chapters"><option value="">책을 먼저 불러오세요</option></select></label><button id="plan">약 4분 기준 분할안 만들기</button><p class="notice">이 단계는 원문 구간을 나누는 기획 도구입니다. AI 각색·그림·음성·MP4 생성은 아직 연결되지 않았습니다. 원문을 다시 쓰지 않으며, 실행 요금은 발생하지 않습니다.</p></section><p id="status" role="status" aria-live="polite"></p><div id="workspace"></div><section><h2>보관한 분할안</h2><p>이 브라우저에만 보관됩니다. 다른 기기로 옮기려면 분할안 JSON을 내려받아 불러오세요. 원문이 포함되므로 파일 공개에 주의하세요.</p><select id="saved"><option value="">저장한 분할안 없음</option></select><button id="restore">불러오기</button><button id="remove">선택한 분할안 삭제</button><label>분할안 JSON 불러오기<input id="plan-file" type="file" accept=".json,application/json"></label></section></main><dialog id="source-dialog"><h2 id="source-title"></h2><pre id="source-text"></pre><button id="close">닫기</button></dialog><script src="../core.js"></script><script src="serial-core.js"></script><script src="studio.js"></script></body></html>
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>찰 영상 연재 제작실</title><link rel="stylesheet" href="../style.css"><style>main{max-width:980px;margin:30px auto;padding:20px}section{background:white;border:1px solid #d1ddd6;border-radius:16px;padding:24px;margin:20px 0}h1{font-size:2.2rem}label{display:block;margin:15px 0}select,input,textarea{max-width:100%;padding:12px;font:inherit}select{width:100%}button{margin:6px 6px 6px 0}pre{white-space:pre-wrap;font:inherit;line-height:1.8;max-height:400px;overflow:auto}.badge{display:inline-block;background:#dcece4;padding:6px 12px;border-radius:30px}.row{display:flex;gap:12px;flex-wrap:wrap}.notice{color:#43594e;line-height:1.7}.part-title{width:100%}#status{white-space:pre-wrap}input[type=range]{width:100%}a{margin-right:14px}dialog{max-width:760px;width:92%;max-height:85dvh;overflow:auto;padding:24px}</style></head><body><header class="topbar"><a href="../#bookshelf">찰 출판사 · 책 서재</a><a href="../#studio">출판 제작실</a></header><main><span class="eyebrow">CHARL VIDEO SERIAL</span><h1>찰 영상 연재 제작실</h1><p>원작 한 회를 여러 영상으로. 이야기를 빠뜨리지 않고 이어갑니다.</p><section id="cloud-library">
+<h2>내 제작 자료실</h2>
+<p>작품·회차별로 저장한 분할안과 파일을 다른 기기에서 같은 계정으로 열 수 있습니다.</p>
+<form id="library-login">
+<label>이메일<input name="email" type="email" autocomplete="username" required></label>
+<label>비밀번호<input name="password" type="password" autocomplete="current-password" required></label>
+<button>로그인</button>
+</form>
+<div id="library-account" hidden>
+<button id="library-logout" type="button">로그아웃</button>
+<form id="library-create">
+<label>작품 제목<input name="book" maxlength="200" required></label>
+<label>회차 제목<input name="chapter" maxlength="200" required></label>
+<button>제작 프로젝트 만들기</button>
+<button id="library-import" type="button">아래에서 선택한 기기 분할안 가져오기</button>
+</form>
+<label>내 프로젝트<select id="library-project"></select></label>
+<button id="library-open-plan" type="button" hidden>저장한 분할안 열기</button>
+<form id="library-upload" hidden>
+<label>자료 종류<select name="kind">
+<option value="image">삽화</option><option value="voice">낭독·대사</option>
+<option value="music">배경음</option><option value="effect">효과음</option>
+<option value="subtitle">자막</option><option value="video">완성 영상</option>
+<option value="manuscript">원고</option>
+</select></label>
+<label>제작 파일<input name="files" type="file" multiple required
+accept=".jpg,.jpeg,.png,.webp,.mp3,.wav,.srt,.ass,.mp4,.txt,.json"></label>
+<button>비공개로 올리기</button>
+</form>
+<ul id="library-assets"></ul>
+</div>
+<p id="library-status" role="status" aria-live="polite"></p>
+</section>
+<section><h2>원작 가져오기</h2><label>공개 서재의 책<select id="books"><option>불러오는 중…</option></select></label><button id="book-load">선택한 책 불러오기</button><button id="local-load">이 기기의 편집 원고 가져오기</button><label>또는 프로젝트 JSON 파일<input id="file" type="file" accept=".json,application/json"></label><label>원작 회차<select id="chapters"><option value="">책을 먼저 불러오세요</option></select></label><button id="plan">약 4분 기준 분할안 만들기</button><p class="notice">이 단계는 원문 구간을 나누는 기획 도구입니다. AI 각색·그림·음성·MP4 생성은 아직 연결되지 않았습니다. 원문을 다시 쓰지 않으며, 실행 요금은 발생하지 않습니다.</p></section><p id="status" role="status" aria-live="polite"></p><div id="workspace"></div><section><h2>보관한 분할안</h2><p>이 브라우저에만 보관됩니다. 다른 기기로 옮기려면 분할안 JSON을 내려받아 불러오세요. 원문이 포함되므로 파일 공개에 주의하세요.</p><select id="saved"><option value="">저장한 분할안 없음</option></select><button id="restore">불러오기</button><button id="remove">선택한 분할안 삭제</button><label>분할안 JSON 불러오기<input id="plan-file" type="file" accept=".json,application/json"></label></section></main><dialog id="source-dialog"><h2 id="source-title"></h2><pre id="source-text"></pre><button id="close">닫기</button></dialog><script src="../core.js"></script><script src="serial-core.js"></script><script src="studio.js"></script><script src="library.js"></script></body></html>

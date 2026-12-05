@@ -14,4 +14,18 @@ function download(text,ext){const url=URL.createObjectURL(new Blob([text],{type:
 $('book-load').onclick=fetchBook;$('local-load').onclick=()=>{try{const p=JSON.parse(localStorage.getItem('mysunebook-studio-v1')||'null');if(!p)throw Error('이 기기에 편집 원고가 없습니다.');loadBook(p)}catch(e){msg(e.message)}};
 async function file(input,fn){const f=input.files[0];if(!f)return;try{if(f.size>3000000)throw Error('JSON 파일은 3MB 이하여야 합니다.');fn(JSON.parse(await f.text()))}catch(e){msg(e.message)}finally{input.value=''}}$('file').onchange=()=>file($('file'),loadBook);$('plan-file').onchange=()=>file($('plan-file'),p=>{draft=validate(p);draft.id=crypto.randomUUID();render();save();msg('분할안을 불러왔습니다. 원문 범위를 다시 확인해 승인해 주세요.')});
 $('plan').onclick=()=>{try{if(!book)throw Error('책을 먼저 불러오세요.');if(draft&&!confirm('현재 분할안을 보관하고 새 분할안을 만들까요?'))return;save();const c=book.chapters[Number($('chapters').value)];if(!c?.text.trim())throw Error('본문이 없는 회차입니다.');const plan=S.partition(c.text);draft={format:'charl-serial-plan',version:1,id:crypto.randomUUID(),bookTitle:book.title,chapterTitle:c.title,source:c.text,boundaries:plan.boundaries,titles:[],voice:'male',approved:false,createdAt:new Date().toISOString()};save();render();msg('원문 그대로 분할했습니다. 편별 끝 구간을 조정한 뒤 승인해 주세요.')}catch(e){msg(e.message)}};
-$('restore').onclick=()=>{try{const p=storage().find(x=>x.id===$('saved').value);if(!p)return;if(draft&&!confirm('현재 화면을 보관한 분할안으로 바꿀까요?'))return;const approved=p.approved;draft=validate(JSON.parse(JSON.stringify(p)));draft.approved=approved===true;render();msg('보관한 분할안을 불러왔습니다.')}catch(e){msg(e.message)}};$('remove').onclick=()=>{const id=$('saved').value;if(!id||!confirm('선택한 분할안을 이 기기에서 삭제할까요? 내려받은 파일과 원작은 남습니다.'))return;try{localStorage.setItem(KEY,JSON.stringify(storage().filter(x=>x.id!==id)));if(draft?.id===id){draft=null;render()}savedList()}catch(e){msg(e.message)}};$('close').onclick=()=>$('source-dialog').close();savedList();list();})();
+$('restore').onclick=()=>{try{const p=storage().find(x=>x.id===$('saved').value);if(!p)return;if(draft&&!confirm('현재 화면을 보관한 분할안으로 바꿀까요?'))return;const approved=p.approved;draft=validate(JSON.parse(JSON.stringify(p)));draft.approved=approved===true;render();msg('보관한 분할안을 불러왔습니다.')}catch(e){msg(e.message)}};$('remove').onclick=()=>{const id=$('saved').value;if(!id||!confirm('선택한 분할안을 이 기기에서 삭제할까요? 내려받은 파일과 원작은 남습니다.'))return;try{localStorage.setItem(KEY,JSON.stringify(storage().filter(x=>x.id!==id)));if(draft?.id===id){draft=null;render()}savedList()}catch(e){msg(e.message)}};$('close').onclick=()=>$('source-dialog').close();window.CharlStudioPlans = Object.freeze({
+  selected() {
+    const plan = storage().find(item => item.id === $('saved').value);
+    return plan ? validate(structuredClone(plan)) : null;
+  },
+  open(plan) {
+    const next = validate(structuredClone(plan));
+    if (draft && !confirm('현재 화면을 클라우드 분할안으로 바꿀까요?')) return;
+    draft = next;
+    render();
+    msg('클라우드 분할안을 불러왔습니다. 원문 범위를 다시 확인해 주세요.');
+    $('workspace').scrollIntoView();
+  }
+});
+savedList();list();})();
